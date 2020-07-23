@@ -1,11 +1,9 @@
-# State storage
-
 It is possible to store user and session state.
 
 Official documentation you can find here:
 https://yandex.ru/dev/dialogs/alice/doc/session-persistence-docpage/
 
-## Configuration
+# Configuration
 
 Imagine you want to save user name in user state storage and last answer in session state storage.
 For that purpose you should create two classes:
@@ -22,7 +20,7 @@ public class SessionState
 }
 ```
 
-## Response
+# Response
 To make skill remember this data you need to return objects of these classes in response:
 ```c#
 [HttpPost]
@@ -52,7 +50,7 @@ public IActionResult Get(AliceRequest aliceRequest)
 }
 ```
 
-## Request
+# Request
 
 After you returned state data to skill it will save this data and send in the next request.
 ```json

@@ -1,5 +1,4 @@
-# Intents
-## Prerequisites
+# Prerequisites
 Assume you configured intent using example from official documentation. https://yandex.ru/dev/dialogs/alice/doc/nlu-docpage/ 
 ```yml
 # Описание интента "turn.on" для включения устройств.
@@ -60,7 +59,7 @@ After that Alice made request with intent:
 ```
 After that you need to configure your models to properly receive requests
 
-## Configuration
+# Configuration
 To make skill process such request correctly create new class for your intent:
 ```c#
 public class CustomIntents
@@ -84,7 +83,7 @@ public class CustomTurnOnSlots
 }
 ```
 
-## Usage
+# Usage
 After that use in your action method generic version of AliceRequest class
 
 For instance:
@@ -96,5 +95,5 @@ public IActionResult Get(AliceRequest<CustomIntents> aliceRequest)
     ...
 }
 ```
-## Example
+# Example
 Implementation of aforementioned code you can find here [yandex.alice.sdk.demo](https://github.com/alexvolchetsky/yandex.alice.sdk/tree/master/examples/yandex.alice.sdk.demo)

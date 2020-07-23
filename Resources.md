@@ -1,9 +1,8 @@
-# Resources
 SDK allows uploading of images and sounds programmatically in Alice skill.
 For that functionality service `Yandex.Alice.Sdk.Services.DialogsApiService` was created. Below you can find example of configuration and usage of that service.
 
-## Configuration example
-### Config file
+# Configuration example
+## Config file
 Add in appsettings.json the following elements:
 ```json
 "AliceSettings": {
@@ -15,7 +14,7 @@ Add in appsettings.json the following elements:
  
 `DialogsOAuthToken` should have OAuth-token for dialogs. [Here](https://yandex.ru/dev/dialogs/alice/doc/resource-upload-docpage/#http-images-load__auth) more info about getting of this token.
 
-### DI
+## DI
 
 Creat class that will contain ID of your skill:
 ```c#
@@ -50,15 +49,15 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-### Configuration without DI
+## Configuration without DI
 If you don't use DI then do initialization of `DialogsApiService` as follows:
 ```c#
 DialogsApiSettings dialogsApiSettings = new DialogsApiSettings("your-token");
 IDialogsApiService dialogsApiService = new DialogsApiService(dialogsApiSettings);
 ```
 
-## Example of usage
-### Upload image from the Internet
+# Example of usage
+## Upload image from the Internet
 ```c#
 [ApiController]
 [Route("[controller]")]
