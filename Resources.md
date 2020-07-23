@@ -1,22 +1,23 @@
-SDK позволяет программно загружать изображения и звуки в навык.
-Для этой функциональности был создан сервис `Yandex.Alice.Sdk.Services.DialogsApiService`. Ниже будет пример его настройки и использования.
+# Resources
+SDK allows uploading of images and sounds programmatically in Alice skill.
+For that functionality service `Yandex.Alice.Sdk.Services.DialogsApiService` was created. Below you can find example of configuration and usage of that service.
 
-# Пример настройки
-## Файл настроек
-Добавьте в appsettings.json следующие элементы:
+## Configuration example
+### Config file
+Add in appsettings.json the following elements:
 ```json
 "AliceSettings": {
     "SkillId": "",
     "DialogsOAuthToken": ""
 }
  ``` 
-В `SkillId` будет указан ID вашего навыка. [Здесь](https://yandex.ru/dev/dialogs/alice/doc/resource-upload-docpage/#http-images-load__download-internet) в примечании информация о том где найти ID навыка.
+`SkillId` should have ID of your skill. [Here](https://yandex.ru/dev/dialogs/alice/doc/resource-upload-docpage/#http-images-load__download-internet) in notes there is info where to find skill ID.
  
-В `DialogsOAuthToken` должен хранится OAuth-токен для диалогов. [Здесь](https://yandex.ru/dev/dialogs/alice/doc/resource-upload-docpage/#http-images-load__auth) больше информации о его получении.
+`DialogsOAuthToken` should have OAuth-token for dialogs. [Here](https://yandex.ru/dev/dialogs/alice/doc/resource-upload-docpage/#http-images-load__auth) more info about getting of this token.
 
-## DI
+### DI
 
-Создайте класс для хранения ID навыка
+Creat class that will contain ID of your skill:
 ```c#
 public class AliceSettings
 {
@@ -29,7 +30,7 @@ public class AliceSettings
 }
 ```
 
-Добавьте следующие строчки в ваш класс `Startup`
+Add the following lines in your `Startup` class
 ```c#
 using Yandex.Alice.Sdk.Models.DialogsApi;
 using Yandex.Alice.Sdk.Services;
@@ -49,16 +50,15 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-## Конфигурация без DI
-Если вы не используете DI, то проинициализировать `DialogsApiService` можно следующим образом:
+### Configuration without DI
+If you don't use DI then do initialization of `DialogsApiService` as follows:
 ```c#
 DialogsApiSettings dialogsApiSettings = new DialogsApiSettings("your-token");
 IDialogsApiService dialogsApiService = new DialogsApiService(dialogsApiSettings);
 ```
 
-# Пример использования
-
-Пример загрузки изображения
+## Example of usage
+### Upload image from the Internet
 ```c#
 [ApiController]
 [Route("[controller]")]

@@ -1,13 +1,13 @@
-# Начало работы
+# Getting started
 
-В целом вам нужно будет создать контроллер с POST методом действия, принимающим объект класса AliceRequest в качестве параметра.
+In general you would need to create controller with POST action method which receive object of AliceRequest class as parameter. 
 
-Метод может вернуть один из 3-х типов ответов в соответствии с [протоколом алисы](https://yandex.ru/dev/dialogs/alice/doc/protocol-docpage/#response):
-* AliceResponse - без изображений
-* AliceImageResponse - с одним изображением
-* AliceGalleryResponse - с галереей из нескольких изображений
+Method can return one of three response types according to [Alice protocol](https://yandex.ru/dev/dialogs/alice/doc/protocol-docpage/?ncrnd=4989):
+* AliceResponse - without images
+* AliceImageResponse - with one image
+* AliceGalleryResponse - with gallery of several images
 
-Простой пример реализации описанной выше функциональности:
+Simple example of implementation of functionality described above:
 
 ```c#
 using Microsoft.AspNetCore.Mvc;
@@ -21,7 +21,7 @@ public class AliceController : ControllerBase
     [Route("/alice")]
     public IActionResult Get(AliceRequest aliceRequest)
     {
-        return Ok(new AliceResponse(aliceRequest, "Привет"));
+        return Ok(new AliceResponse(aliceRequest, "Hello"));
     }
 }
 ```

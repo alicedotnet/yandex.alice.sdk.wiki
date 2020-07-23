@@ -1,5 +1,6 @@
-# Предварительные условия
-Предположим что Вы настроили интент используя официальную документацию https://yandex.ru/dev/dialogs/alice/doc/nlu-docpage/ 
+# Intents
+## Prerequisites
+Assume you configured intent using example from official documentation. https://yandex.ru/dev/dialogs/alice/doc/nlu-docpage/ 
 ```yml
 # Описание интента "turn.on" для включения устройств.
 # Эта грамматика позволит распознавать такие фразы как "включи свет на кухне"
@@ -22,7 +23,7 @@ $Where:
     в ванной | на кухне | в спальне
 ```
 
-После этого Алиса сделала следующий запрос с интентом:
+After that Alice made request with intent:
 ```json
 {
   ...  
@@ -57,8 +58,10 @@ $Where:
   ...
 } 
 ```
-# Настройка
-Для того чтобы навык смог обработать такой запрос создайте новый класс для интента:
+After that you need to configure your models to properly receive requests
+
+## Configuration
+To make skill process such request correctly create new class for your intent:
 ```c#
 public class CustomIntents
 {
@@ -67,7 +70,7 @@ public class CustomIntents
 }
 ```
 
-И для слота:
+And new class for slot:
 ```c#
 public class CustomTurnOnSlots
 {
@@ -81,10 +84,10 @@ public class CustomTurnOnSlots
 }
 ```
 
-# Использование
-Затем используйте в вашем методе действия generic версию класса AliceRequest.
+## Usage
+After that use in your action method generic version of AliceRequest class
 
-Например:
+For instance:
 ```c# 
 [HttpPost]
 [Route("/alice")]
@@ -93,5 +96,5 @@ public IActionResult Get(AliceRequest<CustomIntents> aliceRequest)
     ...
 }
 ```
-# Пример
-Реализацию вышеупомянутого кода можно посмотреть здесь [yandex.alice.sdk.demo](https://github.com/alexvolchetsky/yandex.alice.sdk/tree/master/examples/yandex.alice.sdk.demo)
+## Example
+Implementation of aforementioned code you can find here [yandex.alice.sdk.demo](https://github.com/alexvolchetsky/yandex.alice.sdk/tree/master/examples/yandex.alice.sdk.demo)
