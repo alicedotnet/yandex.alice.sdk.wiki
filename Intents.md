@@ -75,11 +75,11 @@ public class CustomTurnOnSlots
 {
     [JsonPropertyName("what")]
     [JsonConverter(typeof(AliceEntityModelConverter))]
-    public AliceEntityModel What { get; set; }
+    public AliceEntityStringModel What { get; set; }
 
     [JsonPropertyName("where")]
     [JsonConverter(typeof(AliceEntityModelConverter))]
-    public AliceEntityModel Where { get; set; }
+    public AliceEntityStringModel Where { get; set; }
 }
 ```
 
